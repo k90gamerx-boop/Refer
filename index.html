@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI - Free 18 Month Premium Plan</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='28' y2='28'><stop offset='0%25' stop-color='%234285F4'/><stop offset='30%25' stop-color='%239B72CB'/><stop offset='60%25' stop-color='%23D96570'/><stop offset='100%25' stop-color='%23FFC857'/></linearGradient></defs><path d='M14 0C14 0 16.5 7.5 20.5 11.5C24.5 15.5 28 14 28 14C28 14 24.5 16.5 20.5 20.5C16.5 24.5 14 28 14 28C14 28 11.5 24.5 7.5 20.5C3.5 16.5 0 14 0 14C0 14 3.5 11.5 7.5 7.5C11.5 3.5 14 0 14 0Z' fill='url(%23g)'/></svg>">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        *{margin:0;padding:0;box-sizing:border-box}
+
+        :root{
+            --primary:#4285F4;--primary-light:#e8f0fe;--primary-dark:#1a73e8;
+            --red:#EA4335;--red-light:#fce8e6;
+            --yellow:#FBBC04;--yellow-light:#fef7e0;--yellow-dark:#b06000;
+            --green:#34A853;--green-light:#e6f4ea;--green-dark:#137333;
+            --bg:#ffffff;--bg-s:#f8f9fa;--bg-t:#f1f3f4;
+            --card:#ffffff;--border:#e0e0e0;--border-l:#e8eaed;
+            --shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);
+            --shadow-h:0 4px 16px rgba(0,0,0,0.12),0 8px 32px rgba(0,0,0,0.06);
+            --t1:#202124;--t2:#5f6368;--t3:#9aa0a6;
+            --gem:linear-gradient(135deg,#4285F4 0%,#9B72CB 25%,#D96570 50%,#D96570 75%,#FFC857 100%);
+            --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;
+        }
+
+        body{
+            font-family:'Inter','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+            background:var(--bg-s);color:var(--t1);min-height:100vh;
+            overflow-x:hidden;-webkit-font-smoothing:antialiased;
+        }
+
+        .bg-pattern{
+            position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;
+            opacity:0.4;
+            background:
+                radial-gradient(circle at 15% 15%,rgba(66,133,244,0.06) 0%,transparent 50%),
+                radial-gradient(circle at 85% 85%,rgba(234,67,53,0.05) 0%,transparent 50%),
+                radial-gradient(circle at 50% 50%,rgba(251,188,4,0.04) 0%,transparent 50%),
+                radial-gradient(circle at 85% 15%,rgba(52,168,83,0.05) 0%,transparent 50%);
+        }
+
+        .floating-dots{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+        .floating-dot{position:absolute;border-radius:50%;opacity:0.12;animation:floatDot linear infinite}
+        @keyframes floatDot{
+            0%{transform:translateY(110vh) rotate(0deg) scale(0);opacity:0}
+            10%{opacity:0.12;transform:translateY(90vh) scale(1)}
+            90%{opacity:0.12}
+            100%{transform:translateY(-10vh) rotate(360deg) scale(0);opacity:0}
+        }
+
+        .container{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px;min-height:100vh}
+
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        @keyframes scaleIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+        @keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        @keyframes bounceIn{0%{transform:scale(0)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+        @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes slideInRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+
+        /* Gemini Logo */
+        .gemini-logo{position:relative;display:flex;align-items:center;justify-content:center}
+        .gemini-logo-glow{position:absolute;width:100%;height:100%;border-radius:50%;background:var(--gem);filter:blur(20px);opacity:0.2;animation:pulse 3s ease-in-out infinite}
+
+        /* Auth */
+        .auth-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:20px;animation:fadeIn 0.6s ease}
+        .auth-brand{display:flex;flex-direction:column;align-items:center;margin-bottom:32px;animation:scaleIn 0.5s ease}
+        .auth-brand .gemini-logo{width:72px;height:72px;margin-bottom:16px}
+        .auth-title{font-size:26px;font-weight:700;background:var(--gem);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px}
+        .auth-subtitle{color:var(--t3);font-size:14px;margin-top:4px}
+
+        .auth-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:32px;box-shadow:var(--shadow);animation:fadeInUp 0.6s ease 0.1s both}
+
+        .auth-tabs{display:flex;margin-bottom:28px;background:var(--bg-t);border-radius:var(--r-md);padding:4px}
+        .auth-tab{flex:1;padding:11px;text-align:center;border:none;background:transparent;color:var(--t3);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border-radius:var(--r-sm);transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;gap:6px}
+        .auth-tab.active{background:var(--primary);color:white;box-shadow:0 2px 8px rgba(66,133,244,0.3)}
+        .auth-tab i{width:16px;height:16px}
+
+        .form-group{margin-bottom:18px}
+        .form-group label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t2);margin-bottom:7px;font-weight:500}
+        .form-group label i{width:15px;height:15px;color:var(--t3)}
+        .form-group input{width:100%;padding:13px 16px;background:var(--bg-s);border:1.5px solid #e0e0e0;border-radius:var(--r-md);color:var(--t1);font-family:inherit;font-size:14px;transition:all 0.3s ease;outline:none}
+        .form-group input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(66,133,244,0.12);background:white}
+        .form-group input::placeholder{color:var(--t3)}
+
+        .auth-btn{width:100%;padding:14px;background:var(--gem);background-size:200% 200%;animation:gradientMove 4s ease infinite;border:none;border-radius:var(--r-md);color:white;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;gap:8px}
+        .auth-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(66,133,244,0.35)}
+        .auth-btn:active{transform:translateY(0)}
+        .auth-btn i{width:18px;height:18px}
+
+        .error-msg{background:var(--red-light);border:1px solid #f5c6cb;color:#c5221f;padding:10px 14px;border-radius:var(--r-sm);font-size:13px;margin-bottom:14px;display:none;animation:fadeInUp 0.3s ease;align-items:center;gap:8px}
+        .error-msg.show{display:flex}
+        .error-msg i{width:16px;height:16px;flex-shrink:0}
+
+        .success-msg{background:var(--green-light);border:1px solid #b7dfbf;color:var(--green-dark);padding:10px 14px;border-radius:var(--r-sm);font-size:13px;margin-bottom:14px;display:none;animation:fadeInUp 0.3s ease;align-items:center;gap:8px}
+        .success-msg.show{display:flex}
+        .success-msg i{width:16px;height:16px;flex-shrink:0}
+
+        /* Dashboard */
+        .dashboard{display:none;padding-bottom:40px}
+
+        .dash-header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;animation:fadeInUp 0.4s ease}
+        .dash-header-left{display:flex;align-items:center;gap:10px}
+        .dash-logo{width:36px;height:36px}
+        .dash-brand h2{font-size:18px;font-weight:700;background:var(--gem);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .dash-brand span{font-size:11px;color:var(--t3)}
+
+        .user-menu{display:flex;align-items:center;gap:10px}
+        .user-avatar{width:38px;height:38px;background:var(--gem);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;box-shadow:0 2px 8px rgba(66,133,244,0.3)}
+        .logout-btn{background:var(--red-light);border:1px solid #f5c6cb;color:var(--red);padding:8px 14px;border-radius:var(--r-sm);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;gap:5px}
+        .logout-btn:hover{background:#f8d7da}
+        .logout-btn i{width:14px;height:14px}
+
+        /* Welcome */
+        .welcome-banner{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;margin-bottom:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;animation:fadeInUp 0.5s ease}
+        .welcome-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gem);background-size:200% 200%;animation:gradientMove 3s ease infinite}
+        .welcome-banner .watermark{position:absolute;top:-15px;right:-15px;width:100px;height:100px;opacity:0.04}
+        .welcome-banner h1{font-size:22px;font-weight:700;margin-bottom:8px;color:var(--t1);display:flex;align-items:center;gap:8px}
+        .welcome-banner h1 span{background:var(--gem);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .welcome-banner p{color:var(--t2);font-size:13.5px;line-height:1.7}
+        .free-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);border:1px solid #b7dfbf;color:var(--green-dark);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;margin-top:14px;animation:pulse 3s ease-in-out infinite}
+        .free-badge i{width:15px;height:15px}
+
+        /* Cards */
+        .info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;margin-bottom:16px;box-shadow:var(--shadow);transition:box-shadow 0.3s ease}
+        .info-card:hover{box-shadow:var(--shadow-h)}
+
+        .info-card-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+        .info-card-icon{width:44px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .info-card-icon i{width:22px;height:22px}
+        .info-card-title{font-size:16px;font-weight:600;color:var(--t1)}
+        .info-card-subtitle{font-size:12px;color:var(--t3)}
+
+        .section-title{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+        .section-title i{width:22px;height:22px;color:var(--primary)}
+        .section-title h3{font-size:17px;font-weight:600;color:var(--t1)}
+
+        /* Gmail */
+        .gmail-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+        .gmail-item{display:flex;align-items:center;gap:12px;background:var(--bg-s);border:1.5px solid var(--border-l);border-radius:var(--r-lg);padding:14px 16px;transition:all 0.3s ease;cursor:pointer;position:relative;overflow:hidden}
+        .gmail-item::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(66,133,244,0.04),transparent);transition:left 0.6s ease}
+        .gmail-item:hover::before{left:100%}
+        .gmail-item:hover{border-color:var(--primary);box-shadow:0 2px 10px rgba(66,133,244,0.1);transform:translateX(4px)}
+
+        .gmail-icon-wrap{width:40px;height:40px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:white;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+        .gmail-icon-wrap i{width:20px;height:20px;color:var(--red)}
+
+        .gmail-info{flex:1;min-width:0}
+        .gmail-info .email{font-size:13.5px;font-weight:500;color:var(--t1);word-break:break-all}
+        .gmail-info .hint{font-size:11px;color:var(--t3);margin-top:2px;display:flex;align-items:center;gap:4px}
+        .gmail-info .hint i{width:12px;height:12px}
+
+        .gmail-copy{background:var(--primary-light);border:1px solid rgba(66,133,244,0.2);color:var(--primary);padding:6px 12px;border-radius:var(--r-sm);font-size:11px;font-weight:500;cursor:pointer;font-family:inherit;transition:all 0.3s ease;white-space:nowrap;display:flex;align-items:center;gap:4px}
+        .gmail-copy:hover{background:var(--primary);color:white}
+        .gmail-copy i{width:13px;height:13px}
+
+        /* Steps */
+        .step-item{display:flex;gap:14px;position:relative;padding-bottom:22px}
+        .step-item:last-child{padding-bottom:0}
+        .step-line{position:absolute;left:21px;top:48px;bottom:0;width:2px;background:linear-gradient(to bottom,#e0e0e0,#f0f0f0)}
+        .step-item:last-child .step-line{display:none}
+
+        .step-number{width:43px;height:43px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;position:relative;z-index:1;transition:all 0.4s ease}
+        .step-number i{width:20px;height:20px}
+        .step-number.s-blue{background:#e8f0fe;border:2px solid #4285F4;color:#4285F4}
+        .step-number.s-red{background:#fce8e6;border:2px solid #EA4335;color:#EA4335}
+        .step-number.s-yellow{background:#fef7e0;border:2px solid #FBBC04;color:#b06000}
+        .step-number.s-green{background:#e6f4ea;border:2px solid #34A853;color:#34A853}
+        .step-number.completed{background:#34A853!important;border-color:#34A853!important;color:white!important;animation:bounceIn 0.4s ease}
+
+        .step-content{flex:1;padding-top:2px}
+        .step-content h4{font-size:14.5px;font-weight:600;margin-bottom:4px;color:var(--t1)}
+        .step-content p{font-size:13px;color:var(--t2);line-height:1.65}
+        .step-content p strong{color:var(--t1);font-weight:600}
+
+        .important-note{background:var(--yellow-light);border:1px solid #fde293;border-radius:var(--r-md);padding:14px 16px;margin-top:16px;display:flex;gap:10px;align-items:flex-start}
+        .important-note i{width:18px;height:18px;color:var(--yellow-dark);flex-shrink:0;margin-top:1px}
+        .important-note p{font-size:12.5px;color:var(--yellow-dark);line-height:1.6}
+        .important-note strong{color:#8a4800}
+
+        /* Progress */
+        .progress-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;margin-bottom:16px;box-shadow:var(--shadow);animation:fadeInUp 0.8s ease}
+        .progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+        .progress-title{font-size:15px;font-weight:600;color:var(--t1);display:flex;align-items:center;gap:8px}
+        .progress-title i{width:20px;height:20px;color:var(--primary)}
+        .progress-count{font-size:22px;font-weight:800;background:var(--gem);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+        .progress-bar-container{width:100%;height:10px;background:var(--bg-t);border-radius:10px;overflow:hidden;margin-bottom:12px}
+        .progress-bar-fill{height:100%;background:var(--gem);background-size:200% 200%;animation:gradientMove 3s ease infinite;border-radius:10px;transition:width 1s cubic-bezier(0.4,0,0.2,1)}
+
+        .progress-dots{display:flex;justify-content:space-around;margin-top:14px}
+        .progress-dot{display:flex;flex-direction:column;align-items:center;gap:6px}
+        .dot-circle{width:36px;height:36px;border-radius:50%;border:2px solid #e0e0e0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:all 0.5s ease;background:white;color:var(--t3)}
+        .dot-circle i{width:16px;height:16px}
+        .dot-circle.done{background:var(--green);border-color:var(--green);color:white;box-shadow:0 3px 12px rgba(52,168,83,0.3);animation:bounceIn 0.4s ease}
+        .dot-label{font-size:11px;color:var(--t3);font-weight:500}
+
+        /* Activation */
+        .activation-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;margin-bottom:16px;box-shadow:var(--shadow);transition:all 0.3s ease;animation:fadeInUp 0.9s ease}
+        .activation-card.locked{opacity:0.5;pointer-events:none;position:relative}
+        .activation-card.locked::after{content:'Complete all 3 Refers first';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:var(--red);padding:10px 18px;border-radius:var(--r-md);font-size:13px;font-weight:600;white-space:nowrap;z-index:2;box-shadow:var(--shadow-h);border:1px solid #f5c6cb;display:flex;align-items:center;gap:6px}
+
+        .activation-desc{font-size:13px;color:var(--t2);display:flex;align-items:flex-start;gap:8px;margin-top:4px}
+        .activation-desc i{width:16px;height:16px;color:var(--green);flex-shrink:0;margin-top:2px}
+
+        .activation-input-group{display:flex;gap:10px;margin-top:14px}
+        .activation-input{flex:1;padding:13px 16px;background:var(--bg-s);border:1.5px solid #e0e0e0;border-radius:var(--r-md);color:var(--t1);font-family:inherit;font-size:14px;outline:none;transition:all 0.3s ease}
+        .activation-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(66,133,244,0.12);background:white}
+        .activation-submit{padding:13px 22px;background:var(--gem);background-size:200% 200%;animation:gradientMove 3s ease infinite;border:none;border-radius:var(--r-md);color:white;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.3s ease;white-space:nowrap;display:flex;align-items:center;gap:6px}
+        .activation-submit:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(66,133,244,0.35)}
+        .activation-submit i{width:16px;height:16px}
+
+        /* Status */
+        .status-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;text-align:center;box-shadow:var(--shadow);animation:fadeInUp 1s ease}
+        .status-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+        .status-icon i{width:28px;height:28px}
+        .status-icon.processing{background:var(--yellow-light);border:2px solid #fde293;animation:pulse 2s ease-in-out infinite}
+        .status-icon.processing i{color:var(--yellow-dark)}
+        .status-icon.activated{background:var(--green-light);border:2px solid #b7dfbf}
+        .status-icon.activated i{color:var(--green-dark)}
+        .status-icon.not-submitted{background:var(--bg-t);border:2px solid #e0e0e0}
+        .status-icon.not-submitted i{color:var(--t3)}
+        .status-text{font-size:16px;font-weight:600;margin-bottom:5px;color:var(--t1)}
+        .status-detail{font-size:13px;color:var(--t2);line-height:1.6}
+        .unique-id-display{background:#e8f0fe;border:1px solid #c6dafc;border-radius:var(--r-md);padding:12px;margin-top:14px;font-family:'Courier New',monospace;font-size:13.5px;color:#1a73e8;font-weight:600;word-break:break-all;display:flex;align-items:center;justify-content:center;gap:8px}
+        .unique-id-display i{width:16px;height:16px}
+
+        .spinner{width:36px;height:36px;border:3px solid #f0f0f0;border-top-color:#4285F4;border-right-color:#EA4335;border-bottom-color:#FBBC04;border-left-color:#34A853;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 14px}
+
+        .toast{position:fixed;top:20px;right:20px;left:20px;max-width:400px;margin:0 auto;background:white;border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 20px;color:var(--t1);font-size:14px;font-weight:500;z-index:9999;box-shadow:0 8px 30px rgba(0,0,0,0.12);display:none}
+        .toast.show{display:flex;align-items:center;gap:10px;animation:slideInRight 0.4s ease}
+        .toast i{width:18px;height:18px;flex-shrink:0}
+
+        @media(max-width:480px){.container{padding:12px}.auth-card{padding:24px}.welcome-banner{padding:22px}.activation-input-group{flex-direction:column}.auth-title{font-size:22px}}
+        .hidden{display:none!important}
+        ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#d0d0d0;border-radius:10px}
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+    <div class="floating-dots" id="floatingDots"></div>
+    <div class="toast" id="toast"></div>
+
+    <!-- AUTH -->
+    <div class="auth-screen" id="authScreen">
+        <div class="auth-brand">
+            <div class="gemini-logo" style="width:72px;height:72px">
+                <div class="gemini-logo-glow"></div>
+                <svg viewBox="0 0 28 28" fill="none" width="72" height="72" id="authLogoSvg">
+                    <path d="M14 0C14 0 16.5 7.5 20.5 11.5C24.5 15.5 28 14 28 14C28 14 24.5 16.5 20.5 20.5C16.5 24.5 14 28 14 28C14 28 11.5 24.5 7.5 20.5C3.5 16.5 0 14 0 14C0 14 3.5 11.5 7.5 7.5C11.5 3.5 14 0 14 0Z" fill="url(#gA)"/>
+                    <defs><linearGradient id="gA" x1="0" y1="0" x2="28" y2="28"><stop offset="0%" stop-color="#4285F4"/><stop offset="30%" stop-color="#9B72CB"/><stop offset="60%" stop-color="#D96570"/><stop offset="100%" stop-color="#FFC857"/></linearGradient></defs>
+                </svg>
+                <img id="authLogoImg" style="display:none;width:72px;height:72px;object-fit:contain;position:relative;z-index:1" alt="Logo">
+            </div>
+            <h1 class="auth-title">Gemini AI</h1>
+            <p class="auth-subtitle">Free 18 Month Premium Plan</p>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('login')"><i data-lucide="log-in"></i> Login</button>
+                <button class="auth-tab" onclick="switchTab('signup')"><i data-lucide="user-plus"></i> Sign Up</button>
+            </div>
+
+            <div id="errorMsg" class="error-msg"><i data-lucide="alert-circle"></i><span id="errorText"></span></div>
+            <div id="successMsg" class="success-msg"><i data-lucide="check-circle"></i><span id="successText"></span></div>
+
+            <div id="loginForm">
+                <div class="form-group">
+                    <label><i data-lucide="user"></i> Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label><i data-lucide="lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <button class="auth-btn" onclick="handleLogin()"><i data-lucide="arrow-right-circle"></i> Login</button>
+            </div>
+
+            <div id="signupForm" class="hidden">
+                <div class="form-group">
+                    <label><i data-lucide="user"></i> Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your full name" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label><i data-lucide="at-sign"></i> Username</label>
+                    <input type="text" id="signupUsername" placeholder="Choose a unique username" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label><i data-lucide="lock"></i> Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password">
+                </div>
+                <button class="auth-btn" onclick="handleSignup()"><i data-lucide="user-plus"></i> Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="container dashboard" id="dashboard">
+        <div class="dash-header">
+            <div class="dash-header-left">
+                <div class="gemini-logo dash-logo" style="width:36px;height:36px">
+                    <svg viewBox="0 0 28 28" fill="none" width="36" height="36" id="dashLogoSvg">
+                        <path d="M14 0C14 0 16.5 7.5 20.5 11.5C24.5 15.5 28 14 28 14C28 14 24.5 16.5 20.5 20.5C16.5 24.5 14 28 14 28C14 28 11.5 24.5 7.5 20.5C3.5 16.5 0 14 0 14C0 14 3.5 11.5 7.5 7.5C11.5 3.5 14 0 14 0Z" fill="url(#gB)"/>
+                        <defs><linearGradient id="gB" x1="0" y1="0" x2="28" y2="28"><stop offset="0%" stop-color="#4285F4"/><stop offset="30%" stop-color="#9B72CB"/><stop offset="60%" stop-color="#D96570"/><stop offset="100%" stop-color="#FFC857"/></linearGradient></defs>
+                    </svg>
+                    <img id="dashLogoImg" style="display:none;width:36px;height:36px;object-fit:contain" alt="Logo">
+                </div>
+                <div class="dash-brand">
+                    <h2>Gemini AI</h2>
+                    <span>Premium Plan Activation</span>
+                </div>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <button class="logout-btn" onclick="handleLogout()"><i data-lucide="log-out"></i> Logout</button>
+            </div>
+        </div>
+
+        <div class="welcome-banner">
+            <svg class="watermark" viewBox="0 0 28 28" fill="none"><path d="M14 0C14 0 16.5 7.5 20.5 11.5C24.5 15.5 28 14 28 14C28 14 24.5 16.5 20.5 20.5C16.5 24.5 14 28 14 28C14 28 11.5 24.5 7.5 20.5C3.5 16.5 0 14 0 14C0 14 3.5 11.5 7.5 7.5C11.5 3.5 14 0 14 0Z" fill="#000"/></svg>
+            <h1>Welcome, <span id="welcomeName">User</span></h1>
+            <p>Get Gemini AI's <strong>18-month Premium Plan</strong> absolutely FREE! Follow the steps below and activate your plan right now.</p>
+            <div class="free-badge"><i data-lucide="sparkles"></i> 18 Months FREE Premium Plan</div>
+        </div>
+
+        <!-- Gmail IDs -->
+        <div class="info-card" style="animation:fadeInUp 0.6s ease">
+            <div class="info-card-header">
+                <div class="info-card-icon" style="background:var(--red-light);border:1px solid #f5c6cb">
+                    <i data-lucide="mail" style="color:var(--red)"></i>
+                </div>
+                <div>
+                    <div class="info-card-title">Create Gmail IDs</div>
+                    <div class="info-card-subtitle">Choose any one ID from the list below</div>
+                </div>
+            </div>
+            <p style="font-size:13px;color:var(--t2);margin-bottom:8px;display:flex;align-items:flex-start;gap:6px">
+                <i data-lucide="info" style="width:16px;height:16px;color:var(--primary);flex-shrink:0;margin-top:2px"></i>
+                Create any <strong style="color:var(--primary)">one Gmail ID</strong> from the list below in Play Store. You'll need this ID for the referral process.
+            </p>
+            <div class="gmail-list" id="gmailList">
+                <div style="text-align:center;padding:20px;color:var(--t3)">
+                    <div class="spinner"></div>
+                    Loading Gmail IDs...
+                </div>
+            </div>
+        </div>
+
+        <!-- Steps -->
+        <div class="info-card" style="animation:fadeInUp 0.7s ease">
+            <div class="section-title">
+                <i data-lucide="list-checks"></i>
+                <h3>Steps to Follow</h3>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number s-blue" id="stepNum1"><i data-lucide="mail-plus"></i></div>
+                <div class="step-content">
+                    <h4>Create Gmail ID</h4>
+                    <p>Choose any one Gmail ID from the list above and <strong>create a new Gmail account</strong> in Play Store or Gmail App.</p>
+                </div>
+                <div class="step-line"></div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number s-red" id="stepNum2"><i data-lucide="smartphone"></i></div>
+                <div class="step-content">
+                    <h4>Open MyJio App</h4>
+                    <p>Go to MyJio App → Navigate to <strong>Subscription Plans</strong> section → Select any plan.</p>
+                </div>
+                <div class="step-line"></div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number s-yellow" id="stepNum3"><i data-lucide="mouse-pointer-click"></i></div>
+                <div class="step-content">
+                    <h4>Select Gmail ID</h4>
+                    <p>Select the <strong>Gmail ID you just created</strong> and click on <strong>"Activate Plan"</strong> button.</p>
+                </div>
+                <div class="step-line"></div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number s-green" id="stepNum4"><i data-lucide="repeat"></i></div>
+                <div class="step-content">
+                    <h4>Repeat 3 Times</h4>
+                    <p>You need to do this process a <strong>total of 3 times</strong>. Each time create a new Gmail ID and follow the same process.</p>
+                </div>
+            </div>
+
+            <div class="important-note">
+                <i data-lucide="alert-triangle"></i>
+                <p><strong>Important:</strong> You must create a different Gmail ID each time from the list above. Your plan will be activated only after all 3 referrals are completed.</p>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-card">
+            <div class="progress-header">
+                <div class="progress-title"><i data-lucide="bar-chart-3"></i> Referral Progress</div>
+                <div class="progress-count"><span id="referCount">0</span>/3</div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+            </div>
+            <div class="progress-dots">
+                <div class="progress-dot">
+                    <div class="dot-circle" id="dot1">1</div>
+                    <span class="dot-label">Refer 1</span>
+                </div>
+                <div class="progress-dot">
+                    <div class="dot-circle" id="dot2">2</div>
+                    <span class="dot-label">Refer 2</span>
+                </div>
+                <div class="progress-dot">
+                    <div class="dot-circle" id="dot3">3</div>
+                    <span class="dot-label">Refer 3</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activation -->
+        <div class="activation-card" id="activationCard">
+            <div class="section-title">
+                <i data-lucide="zap"></i>
+                <h3>Activate Your Plan</h3>
+            </div>
+            <div class="activation-desc">
+                <i data-lucide="info"></i>
+                <span>Enter the Gmail ID on which you want to activate your <strong>18-month Gemini AI Free Premium Plan</strong>.</span>
+            </div>
+            <div class="activation-input-group">
+                <input type="email" class="activation-input" id="activationEmail" placeholder="your-email@gmail.com">
+                <button class="activation-submit" onclick="submitActivation()"><i data-lucide="send"></i> Submit</button>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="status-card" id="statusCard">
+            <div id="statusContent"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            createFloatingDots();
+            checkExistingLogin();
+            lucide.createIcons();
+            applyCustomLogo();
+        });
+
+        function createFloatingDots(){
+            const c=document.getElementById('floatingDots');
+            const colors=['#4285F4','#EA4335','#FBBC04','#34A853'];
+            for(let i=0;i<20;i++){
+                const d=document.createElement('div');d.className='floating-dot';
+                d.style.left=Math.random()*100+'%';
+                d.style.width=(Math.random()*6+3)+'px';d.style.height=d.style.width;
+                d.style.background=colors[Math.floor(Math.random()*colors.length)];
+                d.style.animationDuration=(Math.random()*20+15)+'s';
+                d.style.animationDelay=(Math.random()*15)+'s';
+                c.appendChild(d);
+            }
+        }
+
+        function applyCustomLogo(){
+            const url=localStorage.getItem('gemini_logoUrl');
+            if(url){
+                document.getElementById('authLogoSvg').style.display='none';
+                document.getElementById('authLogoImg').style.display='block';
+                document.getElementById('authLogoImg').src=url;
+                document.getElementById('dashLogoSvg').style.display='none';
+                document.getElementById('dashLogoImg').style.display='block';
+                document.getElementById('dashLogoImg').src=url;
+            }
+        }
+
+        function showToast(message,type='info'){
+            const t=document.getElementById('toast');
+            const icons={success:'check-circle',error:'x-circle',info:'info',warning:'alert-triangle'};
+            t.innerHTML=`<i data-lucide="${icons[type]}" style="color:${type==='success'?'var(--green)':type==='error'?'var(--red)':'var(--primary)'}"></i> ${message}`;
+            t.className='toast show';
+            lucide.createIcons();
+            setTimeout(()=>{t.className='toast'},3500);
+        }
+
+        function switchTab(tab){
+            document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+            document.getElementById('errorMsg').className='error-msg';
+            document.getElementById('successMsg').className='success-msg';
+            if(tab==='login'){
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('signupForm').classList.add('hidden');
+            }else{
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('signupForm').classList.remove('hidden');
+            }
+        }
+
+        function showError(msg){document.getElementById('errorText').textContent=msg;document.getElementById('errorMsg').className='error-msg show';document.getElementById('successMsg').className='success-msg'}
+        function showSuccess(msg){document.getElementById('successText').textContent=msg;document.getElementById('successMsg').className='success-msg show';document.getElementById('errorMsg').className='error-msg'}
+
+        function getUsers(){return JSON.parse(localStorage.getItem('gemini_users')||'[]')}
+        function saveUsers(u){localStorage.setItem('gemini_users',JSON.stringify(u))}
+
+        function handleSignup(){
+            const name=document.getElementById('signupName').value.trim();
+            const username=document.getElementById('signupUsername').value.trim().toLowerCase();
+            const password=document.getElementById('signupPassword').value.trim();
+            if(!name||!username||!password){showError('All fields are required!');return}
+            if(username.length<3){showError('Username must be at least 3 characters!');return}
+            if(password.length<4){showError('Password must be at least 4 characters!');return}
+            const users=getUsers();
+            if(users.find(u=>u.username===username)){showError('This username already exists! Choose another one.');return}
+            users.push({id:'USR'+Date.now().toString(36).toUpperCase(),name,username,password,referCount:0,activationEmail:'',status:'pending',createdAt:new Date().toISOString(),uniqueId:''});
+            saveUsers(users);
+            showSuccess('Account created successfully! Please login now.');
+            document.getElementById('signupName').value='';document.getElementById('signupUsername').value='';document.getElementById('signupPassword').value='';
+            setTimeout(()=>switchTab('login'),1500);
+        }
+
+        function handleLogin(){
+            const username=document.getElementById('loginUsername').value.trim().toLowerCase();
+            const password=document.getElementById('loginPassword').value.trim();
+            if(!username||!password){showError('Please enter both username and password!');return}
+            const user=getUsers().find(u=>u.username===username&&u.password===password);
+            if(!user){showError('Invalid username or password!');return}
+            localStorage.setItem('gemini_currentUser',username);
+            showDashboard(user);
+            showToast('Login Successful!','success');
+        }
+
+        function checkExistingLogin(){
+            const cu=localStorage.getItem('gemini_currentUser');
+            if(cu){const user=getUsers().find(u=>u.username===cu);if(user){showDashboard(user);return}}
+            document.getElementById('authScreen').style.display='flex';
+        }
+
+        function handleLogout(){
+            localStorage.removeItem('gemini_currentUser');
+            document.getElementById('dashboard').style.display='none';
+            document.getElementById('authScreen').style.display='flex';
+            document.getElementById('loginUsername').value='';document.getElementById('loginPassword').value='';
+            showToast('Logged out successfully!','info');
+        }
+
+        function showDashboard(user){
+            document.getElementById('authScreen').style.display='none';
+            document.getElementById('dashboard').style.display='block';
+            document.getElementById('welcomeName').textContent=user.name;
+            document.getElementById('userAvatar').textContent=user.name.charAt(0).toUpperCase();
+            applyCustomLogo();
+            loadGmailIds();updateProgress(user);updateActivationCard(user);updateStatus(user);
+            lucide.createIcons();
+        }
+
+        function loadGmailIds(){
+            const gmailIds=JSON.parse(localStorage.getItem('gemini_gmailIds')||'[]');
+            const c=document.getElementById('gmailList');
+            if(gmailIds.length===0){
+                c.innerHTML=`<div style="text-align:center;padding:24px;color:var(--t3)"><i data-lucide="inbox" style="width:32px;height:32px;margin-bottom:8px;display:block;margin-left:auto;margin-right:auto"></i><p style="font-size:14px">No Gmail IDs available yet.</p><p style="font-size:12px;margin-top:4px">Please check back later.</p></div>`;
+                lucide.createIcons();return;
+            }
+            c.innerHTML=gmailIds.map((email,i)=>`
+                <div class="gmail-item" style="animation:fadeInUp ${0.3+i*0.12}s ease both">
+                    <div class="gmail-icon-wrap"><i data-lucide="mail" style="color:var(--red)"></i></div>
+                    <div class="gmail-info">
+                        <div class="email">${email}</div>
+                        <div class="hint"><i data-lucide="info"></i> Create ID in this format</div>
+                    </div>
+                    <button class="gmail-copy" onclick="copyEmail('${email}')"><i data-lucide="copy"></i> Copy</button>
+                </div>`).join('');
+            lucide.createIcons();
+        }
+
+        function copyEmail(email){
+            navigator.clipboard.writeText(email).then(()=>showToast('Email copied!','success')).catch(()=>{
+                const t=document.createElement('input');document.body.appendChild(t);t.value=email;t.select();document.execCommand('copy');document.body.removeChild(t);showToast('Email copied!','success');
+            });
+        }
+
+        function updateProgress(user){
+            const count=user.referCount||0;
+            document.getElementById('referCount').textContent=count;
+            document.getElementById('progressBar').style.width=((count/3)*100)+'%';
+            for(let i=1;i<=3;i++){
+                const dot=document.getElementById('dot'+i);
+                const sn=document.getElementById('stepNum'+i);
+                if(i<=count){dot.className='dot-circle done';dot.innerHTML='<i data-lucide="check" style="width:16px;height:16px"></i>';if(sn)sn.classList.add('completed')}
+                else{dot.className='dot-circle';dot.textContent=i;if(sn)sn.classList.remove('completed')}
+            }
+            lucide.createIcons();
+        }
+
+        function updateActivationCard(user){
+            const card=document.getElementById('activationCard');
+            if(user.referCount>=3){
+                card.classList.remove('locked');
+                if(user.activationEmail){
+                    document.getElementById('activationEmail').value=user.activationEmail;
+                    document.getElementById('activationEmail').disabled=true;
+                    const btn=document.querySelector('.activation-submit');
+                    btn.disabled=true;btn.innerHTML='<i data-lucide="check-circle"></i> Submitted';btn.style.background='var(--green)';
+                    lucide.createIcons();
+                }
+            }else{card.classList.add('locked')}
+        }
+
+        function submitActivation(){
+            const email=document.getElementById('activationEmail').value.trim();
+            if(!email){showToast('Please enter your Email ID!','error');return}
+            if(!email.includes('@')||!email.includes('.')){showToast('Please enter a valid Email ID!','error');return}
+            const cu=localStorage.getItem('gemini_currentUser');
+            const users=getUsers();const idx=users.findIndex(u=>u.username===cu);if(idx===-1)return;
+            const uid='GEM-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).substr(2,5).toUpperCase();
+            users[idx].activationEmail=email;users[idx].status='processing';users[idx].uniqueId=uid;users[idx].submittedAt=new Date().toISOString();
+            saveUsers(users);
+            document.getElementById('activationEmail').disabled=true;
+            const btn=document.querySelector('.activation-submit');btn.disabled=true;btn.innerHTML='<i data-lucide="check-circle"></i> Submitted';btn.style.background='var(--green)';
+            updateStatus(users[idx]);showToast('Request submitted successfully!','success');lucide.createIcons();
+        }
+
+        function updateStatus(user){
+            const c=document.getElementById('statusContent');
+            if(user.status==='activated'){
+                c.innerHTML=`<div class="status-icon activated"><i data-lucide="party-popper"></i></div>
+                    <div class="status-text" style="color:var(--green-dark)">Plan Activated!</div>
+                    <div class="status-detail">Your Gemini AI 18-month Premium Plan has been successfully activated!</div>
+                    ${user.uniqueId?`<div class="unique-id-display"><i data-lucide="fingerprint"></i> ${user.uniqueId}</div>`:''}`;
+            }else if(user.status==='processing'){
+                c.innerHTML=`<div class="spinner"></div>
+                    <div class="status-text" style="color:var(--yellow-dark)">Processing...</div>
+                    <div class="status-detail">Your request is being processed. Your plan will be activated within 2 to 5 hours.</div>
+                    ${user.uniqueId?`<div class="unique-id-display"><i data-lucide="fingerprint"></i> ${user.uniqueId}</div>`:''}
+                    ${user.activationEmail?`<div style="margin-top:10px;font-size:13px;color:var(--t3);display:flex;align-items:center;justify-content:center;gap:6px"><i data-lucide="mail" style="width:14px;height:14px"></i> ${user.activationEmail}</div>`:''}`;
+            }else{
+                c.innerHTML=`<div class="status-icon not-submitted"><i data-lucide="clipboard-list"></i></div>
+                    <div class="status-text">Plan Status</div>
+                    <div class="status-detail">You haven't submitted a plan activation request yet. Please complete all 3 referrals first.</div>`;
+            }
+            lucide.createIcons();
+        }
+
+        setInterval(()=>{
+            const cu=localStorage.getItem('gemini_currentUser');
+            if(cu&&document.getElementById('dashboard').style.display==='block'){
+                const user=getUsers().find(u=>u.username===cu);
+                if(user){updateProgress(user);updateActivationCard(user);updateStatus(user);loadGmailIds()}
+            }
+        },3000);
+
+        document.getElementById('loginPassword').addEventListener('keypress',e=>{if(e.key==='Enter')handleLogin()});
+        document.getElementById('signupPassword').addEventListener('keypress',e=>{if(e.key==='Enter')handleSignup()});
+    </script>
+</body>
+</html>

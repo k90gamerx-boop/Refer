@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI - Admin Panel</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='28' y2='28'><stop offset='0%25' stop-color='%234285F4'/><stop offset='30%25' stop-color='%239B72CB'/><stop offset='60%25' stop-color='%23D96570'/><stop offset='100%25' stop-color='%23FFC857'/></linearGradient></defs><path d='M14 0C14 0 16.5 7.5 20.5 11.5C24.5 15.5 28 14 28 14C28 14 24.5 16.5 20.5 20.5C16.5 24.5 14 28 14 28C14 28 11.5 24.5 7.5 20.5C3.5 16.5 0 14 0 14C0 14 3.5 11.5 7.5 7.5C11.5 3.5 14 0 14 0Z' fill='url(%23g)'/></svg>">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --primary:#4285F4;--primary-light:#e8f0fe;--primary-dark:#1a73e8;
+            --red:#EA4335;--red-light:#fce8e6;
+            --yellow:#FBBC04;--yellow-light:#fef7e0;--yellow-dark:#b06000;
+            --green:#34A853;--green-light:#e6f4ea;--green-dark:#137333;
+            --bg:#ffffff;--bg-s:#f8f9fa;--bg-t:#f1f3f4;
+            --card:#ffffff;--border:#e0e0e0;--border-l:#e8eaed;
+            --shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);
+            --shadow-h:0 4px 16px rgba(0,0,0,0.12);
+            --t1:#202124;--t2:#5f6368;--t3:#9aa0a6;
+            --gem:linear-gradient(135deg,#4285F4 0%,#9B72CB 25%,#D96570 50%,#D96570 75%,#FFC857 100%);
+            --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;
+        }
+        body{font-family:'Inter','Plus Jakarta Sans',sans-serif;background:var(--bg-s);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+        @keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes slideIn{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+
+        /* Login */
+        .admin-login{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:radial-gradient(circle at 20% 30%,rgba(66,133,244,0.06) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(234,67,53,0.05) 0%,transparent 50%),var(--bg-s)}
+
+        .login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:40px;text-align:center;box-shadow:var(--shadow);animation:fadeIn 0.5s ease}
+        .login-card .logo{width:60px;height:60px;margin:0 auto 16px}
+        .login-card h2{font-size:22px;background:var(--gem);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+        .login-card>p{font-size:13px;color:var(--t3);margin-bottom:28px}
+
+        .admin-input{width:100%;padding:13px 16px;background:var(--bg-s);border:1.5px solid #e0e0e0;border-radius:var(--r-md);color:var(--t1);font-family:inherit;font-size:14px;outline:none;margin-bottom:14px;transition:all 0.3s ease}
+        .admin-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(66,133,244,0.12);background:white}
+
+        .admin-btn{width:100%;padding:14px;background:var(--gem);background-size:200% 200%;animation:gradientMove 4s ease infinite;border:none;border-radius:var(--r-md);color:white;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;gap:8px}
+        .admin-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(66,133,244,0.3)}
+        .admin-btn i{width:18px;height:18px}
+
+        /* Dashboard */
+        .admin-dashboard{display:none;min-height:100vh}
+
+        .admin-header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+        .admin-header-left{display:flex;align-items:center;gap:10px}
+        .admin-header-left .logo{width:32px;height:32px}
+        .admin-header-left h2{font-size:17px;background:var(--gem);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .admin-header-left span{font-size:11px;color:var(--t3);display:block}
+
+        .admin-logout{background:var(--red-light);border:1px solid #f5c6cb;color:var(--red);padding:8px 18px;border-radius:var(--r-sm);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;gap:6px}
+        .admin-logout:hover{background:#f8d7da}
+        .admin-logout i{width:15px;height:15px}
+
+        .admin-content{max-width:1200px;margin:0 auto;padding:24px}
+
+        /* Stats */
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px}
+        .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow);animation:fadeIn 0.5s ease;transition:box-shadow 0.3s}
+        .stat-card:hover{box-shadow:var(--shadow-h)}
+        .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+        .stat-card:nth-child(1)::before{background:#4285F4}
+        .stat-card:nth-child(2)::before{background:#34A853}
+        .stat-card:nth-child(3)::before{background:#FBBC04}
+        .stat-card:nth-child(4)::before{background:#EA4335}
+        .stat-label{font-size:12px;color:var(--t3);margin-bottom:6px;font-weight:500;display:flex;align-items:center;gap:6px}
+        .stat-label i{width:14px;height:14px}
+        .stat-value{font-size:28px;font-weight:800;background:var(--gem);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+        /* Sections */
+        .admin-section{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;margin-bottom:18px;box-shadow:var(--shadow);animation:fadeIn 0.6s ease}
+        .admin-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+        .admin-section-title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
+        .admin-section-title i{width:22px;height:22px;color:var(--primary)}
+
+        /* Form rows */
+        .form-row{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+        .form-input{flex:1;min-width:200px;padding:12px 16px;background:var(--bg-s);border:1.5px solid #e0e0e0;border-radius:var(--r-md);color:var(--t1);font-family:inherit;font-size:14px;outline:none;transition:all 0.3s ease}
+        .form-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(66,133,244,0.12)}
+
+        .btn-primary{padding:12px 22px;background:var(--primary);border:none;border-radius:var(--r-md);color:white;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.3s ease;white-space:nowrap;display:flex;align-items:center;gap:6px}
+        .btn-primary:hover{background:#3367d6;transform:translateY(-1px);box-shadow:0 4px 12px rgba(66,133,244,0.3)}
+        .btn-primary i{width:16px;height:16px}
+
+        .btn-green{padding:12px 22px;background:var(--green);border:none;border-radius:var(--r-md);color:white;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.3s ease;white-space:nowrap;display:flex;align-items:center;gap:6px}
+        .btn-green:hover{background:#2d9249;transform:translateY(-1px)}
+        .btn-green i{width:16px;height:16px}
+
+        /* List items */
+        .list-item{display:flex;align-items:center;justify-content:space-between;background:var(--bg-s);border:1.5px solid var(--border-l);border-radius:var(--r-md);padding:13px 16px;transition:all 0.3s ease;margin-bottom:8px}
+        .list-item:hover{border-color:var(--primary)}
+        .list-item .item-text{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+        .list-item .item-text i{width:18px;height:18px;color:var(--t3)}
+        .list-item .item-text span{color:var(--t3);font-size:12px;font-weight:400}
+
+        .btn-delete{background:var(--red-light);border:1px solid #f5c6cb;color:var(--red);padding:6px 14px;border-radius:var(--r-sm);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:4px}
+        .btn-delete:hover{background:#f8d7da}
+        .btn-delete i{width:13px;height:13px}
+
+        /* Logo Preview */
+        .logo-preview{width:60px;height:60px;border-radius:var(--r-md);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg-s)}
+        .logo-preview img{width:100%;height:100%;object-fit:contain}
+        .logo-preview i{width:24px;height:24px;color:var(--t3)}
+        .logo-info{font-size:12px;color:var(--t3);margin-top:8px;display:flex;align-items:center;gap:6px}
+        .logo-info i{width:14px;height:14px}
+
+        /* Search */
+        .search-bar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+        .search-btn{padding:12px 20px;background:var(--primary);border:none;border-radius:var(--r-md);color:white;font-family:inherit;font-weight:500;font-size:14px;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;gap:6px}
+        .search-btn:hover{background:#3367d6}
+        .search-btn i{width:16px;height:16px}
+
+        /* Table */
+        .table-wrap{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--border)}
+        .user-table{width:100%;border-collapse:collapse;min-width:850px}
+        .user-table thead{background:var(--bg-t)}
+        .user-table th{padding:13px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border)}
+        .user-table td{padding:13px 16px;font-size:13px;border-bottom:1px solid #f0f0f0}
+        .user-table tr:hover td{background:var(--bg-s)}
+        .user-table .username{color:var(--primary);font-weight:600}
+
+        .badge{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+        .badge i{width:12px;height:12px}
+        .badge-pending{background:var(--bg-t);color:var(--t3)}
+        .badge-processing{background:var(--yellow-light);color:var(--yellow-dark)}
+        .badge-activated{background:var(--green-light);color:var(--green-dark)}
+
+        .action-btns{display:flex;gap:5px;flex-wrap:wrap}
+        .action-btn{padding:5px 10px;border-radius:var(--r-sm);font-family:inherit;font-size:11px;font-weight:500;cursor:pointer;transition:all 0.3s;border:1px solid;white-space:nowrap;display:flex;align-items:center;gap:3px}
+        .action-btn i{width:12px;height:12px}
+        .action-btn.refer-up{background:#e8f0fe;border-color:#c6dafc;color:#1a73e8}
+        .action-btn.refer-down{background:var(--red-light);border-color:#f5c6cb;color:#c5221f}
+        .action-btn.activate{background:var(--green-light);border-color:#b7dfbf;color:var(--green-dark)}
+        .action-btn.deactivate{background:var(--yellow-light);border-color:#fde293;color:var(--yellow-dark)}
+        .action-btn.delete{background:var(--red-light);border-color:#f5c6cb;color:#c5221f}
+        .action-btn:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+
+        /* Modal */
+        .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.3);backdrop-filter:blur(4px);z-index:999;align-items:center;justify-content:center;padding:20px}
+        .modal-overlay.show{display:flex}
+        .modal-card{width:100%;max-width:480px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;animation:fadeIn 0.3s ease;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+        .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+        .modal-header h3{font-size:17px;color:var(--t1);display:flex;align-items:center;gap:8px}
+        .modal-header h3 i{width:20px;height:20px;color:var(--primary)}
+        .modal-close{width:34px;height:34px;border-radius:var(--r-sm);background:var(--red-light);border:1px solid #f5c6cb;color:var(--red);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+        .modal-close:hover{background:#f8d7da}
+        .modal-close i{width:16px;height:16px}
+
+        .modal-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f0f0f0;font-size:13.5px}
+        .modal-row .label{color:var(--t3);font-weight:500;display:flex;align-items:center;gap:6px}
+        .modal-row .label i{width:14px;height:14px}
+        .modal-row .value{font-weight:500;text-align:right;word-break:break-all;max-width:60%}
+
+        /* Toast */
+        .admin-toast{position:fixed;top:75px;right:20px;left:20px;max-width:400px;margin:0 auto;background:white;border:1px solid var(--border);border-radius:var(--r-lg);padding:13px 20px;color:var(--t1);font-size:14px;font-weight:500;z-index:9999;display:none;box-shadow:0 8px 30px rgba(0,0,0,0.12)}
+        .admin-toast.show{display:flex;align-items:center;gap:10px;animation:slideIn 0.3s ease}
+        .admin-toast i{width:18px;height:18px;flex-shrink:0}
+
+        .no-users{text-align:center;padding:40px;color:var(--t3)}
+        .no-users i{width:36px;height:36px;margin-bottom:8px}
+        .hidden{display:none!important}
+
+        @media(max-width:768px){.admin-content{padding:14px}.admin-header{padding:12px 14px}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:480px){.stats-grid{grid-template-columns:1fr}}
+        ::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#d0d0d0;border-radius:10px}
+    </style>
+</head>
+<body>
+
+    <div class="admin-toast" id="adminToast"></div>
+
+    <div class="modal-overlay" id="userModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i data-lucide="user-circle"></i> User Details</h3>
+                <button class="modal-close" onclick="closeModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Login -->
+    <div class="admin-login" id="adminLogin">
+        <div class="login-card">
+            <div class="logo">
+                <svg viewBox="0 0 28 28" fill="none" width="60" height="60">
+                    <path d="M14 0C14 0 16.5 7.5 20.5 11.5C24.5 15.5 28 14 28 14C28 14 24.5 16.5 20.5 20.5C16.5 24.5 14 28 14 28C14 28 11.5 24.5 7.5 20.5C3.5 16.5 0 14 0 14C0 14 3.5 11.5 7.5 7.5C11.5 3.5 14 0 14 0Z" fill="url(#gX)"/>
+                    <defs><linearGradient id="gX" x1="0" y1="0" x2="28" y2="28"><stop offset="0%" stop-color="#4285F4"/><stop offset="30%" stop-color="#9B72CB"/><stop offset="60%" stop-color="#D96570"/><stop offset="100%" stop-color="#FFC857"/></linearGradient></defs>
+                </svg>
+            </div>
+            <h2>Admin Panel</h2>
+            <p>Gemini AI Management System</p>
+            <input type="text" class="admin-input" id="adminUser" placeholder="Admin Username">
+            <input type="password" class="admin-input" id="adminPass" placeholder="Admin Password">
+            <button class="admin-btn" onclick="adminLoginFn()"><i data-lucide="shield-check"></i> Login to Admin</button>
+            <p style="font-size:11px;color:var(--t3);margin-top:16px">Default: admin / admin123</p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="admin-header">
+            <div class="admin-header-left">
+                <div class="logo">
+                    <svg viewBox="0 0 28 28" fill="none" width="32" height="32">
+                        <path d="M14 0C14 0 16.5 7.5 20.5 11.5C24.5 15.5 28 14 28 14C28 14 24.5 16.5 20.5 20.5C16.5 24.5 14 28 14 28C14 28 11.5 24.5 7.5 20.5C3.5 16.5 0 14 0 14C0 14 3.5 11.5 7.5 7.5C11.5 3.5 14 0 14 0Z" fill="url(#gY)"/>
+                        <defs><linearGradient id="gY" x1="0" y1="0" x2="28" y2="28"><stop offset="0%" stop-color="#4285F4"/><stop offset="30%" stop-color="#9B72CB"/><stop offset="60%" stop-color="#D96570"/><stop offset="100%" stop-color="#FFC857"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div><h2>Admin Panel</h2><span>Gemini AI Management</span></div>
+            </div>
+            <button class="admin-logout" onclick="adminLogoutFn()"><i data-lucide="log-out"></i> Logout</button>
+        </div>
+
+        <div class="admin-content">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label"><i data-lucide="users"></i> Total Users</div>
+                    <div class="stat-value" id="statTotal">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label"><i data-lucide="check-circle"></i> Activated</div>
+                    <div class="stat-value" id="statActivated">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label"><i data-lucide="clock"></i> Processing</div>
+                    <div class="stat-value" id="statProcessing">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label"><i data-lucide="mail"></i> Gmail IDs</div>
+                    <div class="stat-value" id="statGmails">0</div>
+                </div>
+            </div>
+
+            <!-- Logo Management -->
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <div class="admin-section-title"><i data-lucide="image"></i> Logo Management</div>
+                </div>
+                <p style="font-size:13px;color:var(--t2);margin-bottom:14px;display:flex;align-items:flex-start;gap:6px">
+                    <i data-lucide="info" style="width:16px;height:16px;color:var(--primary);flex-shrink:0;margin-top:2px"></i>
+                    Update the logo displayed on the user page. Enter a direct image URL. If empty, the default Gemini logo will be used. <strong>Recommended size: 200x200px</strong> (PNG with transparent background works best).
+                </p>
+                <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">
+                    <div class="logo-preview" id="logoPreview">
+                        <i data-lucide="image-off"></i>
+                    </div>
+                    <div>
+                        <div style="font-size:14px;font-weight:600;margin-bottom:4px">Current Logo</div>
+                        <div class="logo-info" id="logoStatus"><i data-lucide="sparkles"></i> Using default Gemini logo</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <input type="url" class="form-input" id="logoUrlInput" placeholder="Enter logo image URL (e.g., https://example.com/logo.png)">
+                    <button class="btn-primary" onclick="updateLogo()"><i data-lucide="upload"></i> Update</button>
+                    <button class="btn-delete" onclick="resetLogo()" style="padding:12px 16px"><i data-lucide="rotate-ccw"></i> Reset</button>
+                </div>
+            </div>
+
+            <!-- Gmail Management -->
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <div class="admin-section-title"><i data-lucide="mail"></i> Gmail ID Management</div>
+                </div>
+                <div class="form-row">
+                    <input type="email" class="form-input" id="newGmailInput" placeholder="Enter Gmail ID (e.g., example@gmail.com)">
+                    <button class="btn-primary" onclick="addGmailId()"><i data-lucide="plus"></i> Add Gmail</button>
+                </div>
+                <div id="gmailManageList"></div>
+            </div>
+
+            <!-- User Management -->
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <div class="admin-section-title"><i data-lucide="users"></i> User Management</div>
+                </div>
+                <div class="search-bar">
+                    <input type="text" class="form-input" id="searchInput" placeholder="Search by username, name, or email..." oninput="renderUsers()" style="min-width:200px">
+                    <button class="search-btn" onclick="renderUsers()"><i data-lucide="search"></i> Search</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="user-table">
+                        <thead><tr><th>User</th><th>Username</th><th>Refer</th><th>Status</th><th>Email</th><th>Actions</th></tr></thead>
+                        <tbody id="userTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="noUsersMsg" class="no-users hidden">
+                    <i data-lucide="inbox"></i>
+                    <p>No users found</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_USER='admin',ADMIN_PASS='admin123';
+
+        document.addEventListener('DOMContentLoaded',()=>{
+            if(localStorage.getItem('gemini_adminLoggedIn')==='true')showAdminDashboard();
+            lucide.createIcons();
+        });
+
+        function adminToast(msg,type='info'){
+            const t=document.getElementById('adminToast');
+            const icons={success:'check-circle',error:'x-circle',info:'info',warning:'alert-triangle'};
+            const colors={success:'var(--green)',error:'var(--red)',info:'var(--primary)',warning:'var(--yellow-dark)'};
+            t.innerHTML=`<i data-lucide="${icons[type]}" style="color:${colors[type]}"></i> ${msg}`;
+            t.className='admin-toast show';lucide.createIcons();
+            setTimeout(()=>{t.className='admin-toast'},3500);
+        }
+
+        function adminLoginFn(){
+            const u=document.getElementById('adminUser').value.trim(),p=document.getElementById('adminPass').value.trim();
+            if(u===ADMIN_USER&&p===ADMIN_PASS){localStorage.setItem('gemini_adminLoggedIn','true');showAdminDashboard();adminToast('Welcome Admin!','success')}
+            else adminToast('Invalid Credentials!','error');
+        }
+
+        function adminLogoutFn(){localStorage.removeItem('gemini_adminLoggedIn');document.getElementById('adminDashboard').style.display='none';document.getElementById('adminLogin').style.display='flex'}
+
+        function showAdminDashboard(){document.getElementById('adminLogin').style.display='none';document.getElementById('adminDashboard').style.display='block';refreshAll()}
+
+        function getUsers(){return JSON.parse(localStorage.getItem('gemini_users')||'[]')}
+        function saveUsers(u){localStorage.setItem('gemini_users',JSON.stringify(u))}
+        function getGmails(){return JSON.parse(localStorage.getItem('gemini_gmailIds')||'[]')}
+        function saveGmails(g){localStorage.setItem('gemini_gmailIds',JSON.stringify(g))}
+
+        function refreshAll(){updateStats();renderGmails();renderUsers();renderLogoPreview();lucide.createIcons()}
+
+        function updateStats(){
+            const u=getUsers(),g=getGmails();
+            document.getElementById('statTotal').textContent=u.length;
+            document.getElementById('statActivated').textContent=u.filter(x=>x.status==='activated').length;
+            document.getElementById('statProcessing').textContent=u.filter(x=>x.status==='processing').length;
+            document.getElementById('statGmails').textContent=g.length;
+        }
+
+        // Logo Management
+        function renderLogoPreview(){
+            const url=localStorage.getItem('gemini_logoUrl');
+            const preview=document.getElementById('logoPreview');
+            const status=document.getElementById('logoStatus');
+            const input=document.getElementById('logoUrlInput');
+            if(url){
+                preview.innerHTML=`<img src="${url}" alt="Logo" onerror="this.parentElement.innerHTML='<i data-lucide=\\'image-off\\'></i>';lucide.createIcons()">`;
+                status.innerHTML='<i data-lucide="link"></i> Using custom logo';
+                input.value=url;
+            }else{
+                preview.innerHTML=`<svg viewBox="0 0 28 28" fill="none" width="36" height="36"><path d="M14 0C14 0 16.5 7.5 20.5 11.5C24.5 15.5 28 14 28 14C28 14 24.5 16.5 20.5 20.5C16.5 24.5 14 28 14 28C14 28 11.5 24.5 7.5 20.5C3.5 16.5 0 14 0 14C0 14 3.5 11.5 7.5 7.5C11.5 3.5 14 0 14 0Z" fill="url(#gZ)"/><defs><linearGradient id="gZ" x1="0" y1="0" x2="28" y2="28"><stop offset="0%" stop-color="#4285F4"/><stop offset="30%" stop-color="#9B72CB"/><stop offset="60%" stop-color="#D96570"/><stop offset="100%" stop-color="#FFC857"/></linearGradient></defs></svg>`;
+                status.innerHTML='<i data-lucide="sparkles"></i> Using default Gemini logo';
+                input.value='';
+            }
+            lucide.createIcons();
+        }
+
+        function updateLogo(){
+            const url=document.getElementById('logoUrlInput').value.trim();
+            if(!url){adminToast('Please enter a logo URL!','error');return}
+            // Test image load
+            const img=new Image();
+            img.onload=function(){
+                localStorage.setItem('gemini_logoUrl',url);
+                refreshAll();
+                adminToast('Logo updated successfully!','success');
+            };
+            img.onerror=function(){
+                adminToast('Failed to load image! Check the URL.','error');
+            };
+            img.src=url;
+        }
+
+        function resetLogo(){
+            localStorage.removeItem('gemini_logoUrl');
+            document.getElementById('logoUrlInput').value='';
+            refreshAll();
+            adminToast('Logo reset to default!','info');
+        }
+
+        // Gmail
+        function addGmailId(){
+            const inp=document.getElementById('newGmailInput'),email=inp.value.trim();
+            if(!email){adminToast('Enter a Gmail ID!','error');return}
+            if(!email.includes('@')||!email.includes('.')){adminToast('Enter a valid Gmail ID!','error');return}
+            const g=getGmails();
+            if(g.includes(email)){adminToast('This Gmail already exists!','warning');return}
+            g.push(email);saveGmails(g);inp.value='';refreshAll();adminToast('Gmail ID added!','success');
+        }
+
+        function removeGmail(i){const g=getGmails();g.splice(i,1);saveGmails(g);refreshAll();adminToast('Gmail ID removed!','info')}
+
+        function renderGmails(){
+            const g=getGmails(),c=document.getElementById('gmailManageList');
+            if(g.length===0){c.innerHTML='<div style="text-align:center;padding:20px;color:var(--t3)"><i data-lucide="inbox" style="width:24px;height:24px;margin-bottom:6px"></i><p>No Gmail IDs added yet</p></div>';lucide.createIcons();return}
+            c.innerHTML=g.map((e,i)=>`<div class="list-item"><div class="item-text"><i data-lucide="mail"></i> ${e} <span>#${i+1}</span></div><button class="btn-delete" onclick="removeGmail(${i})"><i data-lucide="trash-2"></i> Remove</button></div>`).join('');
+            lucide.createIcons();
+        }
+
+        // Users
+        function renderUsers(){
+            const users=getUsers(),q=document.getElementById('searchInput').value.trim().toLowerCase(),tbody=document.getElementById('userTableBody');
+            let f=users;
+            if(q)f=users.filter(u=>u.username.toLowerCase().includes(q)||u.name.toLowerCase().includes(q)||(u.activationEmail&&u.activationEmail.toLowerCase().includes(q))||(u.uniqueId&&u.uniqueId.toLowerCase().includes(q)));
+            if(f.length===0){tbody.innerHTML='';document.getElementById('noUsersMsg').classList.remove('hidden');lucide.createIcons();return}
+            document.getElementById('noUsersMsg').classList.add('hidden');
+            tbody.innerHTML=f.map(user=>{
+                const b=user.status==='activated'?'<span class="badge badge-activated"><i data-lucide="check-circle"></i> Activated</span>':user.status==='processing'?'<span class="badge badge-processing"><i data-lucide="clock"></i> Processing</span>':'<span class="badge badge-pending"><i data-lucide="circle"></i> Pending</span>';
+                return `<tr>
+                    <td><div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="showUserDetail('${user.username}')">
+                        <div style="width:32px;height:32px;background:var(--gem);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:white;flex-shrink:0">${user.name.charAt(0).toUpperCase()}</div>
+                        <div><div style="font-weight:500;font-size:13px">${user.name}</div><div style="font-size:11px;color:var(--t3)">${user.id}</div></div>
+                    </div></td>
+                    <td class="username">@${user.username}</td>
+                    <td><span style="font-weight:700;color:${user.referCount>=3?'var(--green-dark)':'var(--yellow-dark)'}">${user.referCount}/3</span></td>
+                    <td>${b}</td>
+                    <td style="font-size:12px;color:var(--t3)">${user.activationEmail||'—'}</td>
+                    <td><div class="action-btns">
+                        <button class="action-btn refer-up" onclick="changeRefer('${user.username}',1)"><i data-lucide="plus"></i>R</button>
+                        <button class="action-btn refer-down" onclick="changeRefer('${user.username}',-1)"><i data-lucide="minus"></i>R</button>
+                        <button class="action-btn activate" onclick="changePlanStatus('${user.username}','activated')"><i data-lucide="check"></i></button>
+                        <button class="action-btn deactivate" onclick="changePlanStatus('${user.username}','pending')"><i data-lucide="rotate-ccw"></i></button>
+                        <button class="action-btn delete" onclick="deleteUser('${user.username}')"><i data-lucide="trash-2"></i></button>
+                    </div></td></tr>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function changeRefer(u,d){const users=getUsers(),user=users.find(x=>x.username===u);if(!user)return;user.referCount=Math.max(0,Math.min(3,(user.referCount||0)+d));saveUsers(users);refreshAll();adminToast(`@${u} refer: ${user.referCount}/3`,'success')}
+        function changePlanStatus(u,s){const users=getUsers(),user=users.find(x=>x.username===u);if(!user)return;user.status=s;saveUsers(users);refreshAll();adminToast(`@${u}: ${s==='activated'?'Activated':'Reset'}`,'success')}
+        function deleteUser(u){if(!confirm(`Delete @${u}?`))return;let users=getUsers();users=users.filter(x=>x.username!==u);saveUsers(users);if(localStorage.getItem('gemini_currentUser')===u)localStorage.removeItem('gemini_currentUser');refreshAll();adminToast(`@${u} deleted!`,'info')}
+
+        function showUserDetail(u){
+            const user=getUsers().find(x=>x.username===u);if(!user)return;
+            document.getElementById('modalBody').innerHTML=`
+                <div class="modal-row"><span class="label"><i data-lucide="hash"></i> ID</span><span class="value">${user.id}</span></div>
+                <div class="modal-row"><span class="label"><i data-lucide="user"></i> Name</span><span class="value">${user.name}</span></div>
+                <div class="modal-row"><span class="label"><i data-lucide="at-sign"></i> Username</span><span class="value" style="color:var(--primary)">@${user.username}</span></div>
+                <div class="modal-row"><span class="label"><i data-lucide="lock"></i> Password</span><span class="value">${user.password}</span></div>
+                <div class="modal-row"><span class="label"><i data-lucide="repeat"></i> Refers</span><span class="value" style="color:${user.referCount>=3?'var(--green-dark)':'var(--yellow-dark)'};font-weight:700">${user.referCount}/3</span></div>
+                <div class="modal-row"><span class="label"><i data-lucide="activity"></i> Status</span><span class="value">${user.status==='activated'?'Activated':user.status==='processing'?'Processing':'Pending'}</span></div>
+                <div class="modal-row"><span class="label"><i data-lucide="mail"></i> Email</span><span class="value">${user.activationEmail||'—'}</span></div>
+                <div class="modal-row"><span class="label"><i data-lucide="fingerprint"></i> Unique ID</span><span class="value" style="color:#1a73e8;font-family:monospace">${user.uniqueId||'—'}</span></div>
+                <div class="modal-row"><span class="label"><i data-lucide="calendar"></i> Registered</span><span class="value">${user.createdAt?new Date(user.createdAt).toLocaleString():'—'}</span></div>
+                <div class="modal-row" style="border:none"><span class="label"><i data-lucide="send"></i> Submitted</span><span class="value">${user.submittedAt?new Date(user.submittedAt).toLocaleString():'—'}</span></div>`;
+            document.getElementById('userModal').classList.add('show');lucide.createIcons();
+        }
+
+        function closeModal(){document.getElementById('userModal').classList.remove('show')}
+        document.getElementById('userModal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+
+        setInterval(()=>{if(document.getElementById('adminDashboard').style.display==='block')refreshAll()},5000);
+        document.getElementById('adminPass').addEventListener('keypress',e=>{if(e.key==='Enter')adminLoginFn()});
+        document.getElementById('newGmailInput').addEventListener('keypress',e=>{if(e.key==='Enter')addGmailId()});
+    </script>
+</body>
+</html>
